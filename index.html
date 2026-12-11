@@ -263,7 +263,7 @@
   #duo {
     position: absolute; z-index: 2;
     left: clamp(2px, 3vw, 48px); bottom: calc(var(--ground) - 12px);
-    width: clamp(184px, 27vw, 318px);
+    width: clamp(240px, 35vw, 416px);
     transform-origin: 50% 100%;
     filter: drop-shadow(0 14px 20px rgba(0,0,0,.65));
     pointer-events: none;
@@ -282,6 +282,7 @@
   #duo.walking .sprout-sway { animation: sprout-sway var(--step, .38s) ease-in-out infinite alternate; }
   #duo.walking .player-char { animation: char-bob var(--step, .38s) ease-in-out infinite alternate; }
   #duo.walking .dwarf-char { animation: char-bob var(--step, .38s) ease-in-out calc(var(--step, .38s) * -.5) infinite alternate; }
+  #duo.walking .brokkr-char { animation-delay: calc(var(--step, .38s) * -.25); }
   @keyframes leg-swing { from { transform: rotate(19deg); } to { transform: rotate(-19deg); } }
   @keyframes arm-swing { from { transform: rotate(-13deg); } to { transform: rotate(13deg); } }
   @keyframes lantern-swing { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
@@ -342,6 +343,8 @@
     letter-spacing: 5px; color: #c99b62; margin: 2px 0 4px; padding-left: 5px;
   }
   .card .tagline { color: #e8d3ae; font-size: 15px; line-height: 1.65; margin: 6px auto 4px; max-width: 430px; }
+  .title-tagline { margin: 10px auto 0; color: #ffe9bd; font-size: clamp(13.5px, 3.8vw, 16.5px); font-weight: 700; line-height: 1.55; letter-spacing: .2px; max-width: 92vw; }
+  .title-tagline .dwarf-name { color: #ffc95e; }
   .big-btn {
     font-family: "Black Han Sans", "Noto Sans KR", sans-serif; font-size: 22px; letter-spacing: 1px;
     background: linear-gradient(180deg, #ffc95e, #e88f1d); color: #3a1f05;
@@ -371,7 +374,7 @@
     .bar { width: 52px; }
     .stat { padding: 3px 8px; font-size: 12px; }
     #joystick { width: 112px; height: 112px; left: 12px; bottom: 12px; }
-    #duo { width: min(44vw, 184px); }
+    #duo { width: min(57vw, 240px); }
     #cave, #cave-fg { width: min(46vw, 196px); }
     .fg-pine { width: min(19vw, 84px) !important; left: -10% !important; }
     .title-bottom { padding-bottom: 26vh; }
@@ -425,7 +428,7 @@
     </div>
 
     <div id="zone-banner"><div class="z-name"></div><div class="z-en" lang="en"></div></div>
-    <div id="control-hint">조이스틱을 밀거나 근처 블록을 탭해 이동·파기</div>
+    <div id="control-hint">조이스틱을 밀어 이동·파기</div>
     <div id="toast" role="status"></div>
 
     <div id="joystick" role="application" aria-label="가상 조이스틱: 밀어서 이동하고 파기">
@@ -557,14 +560,57 @@
       <span class="fly" style="left:24%;bottom:17%;animation-delay:-2.2s" aria-hidden="true"></span>
       <span class="fly" style="left:70%;bottom:21%;animation-delay:-4.1s" aria-hidden="true"></span>
       <div id="duo" aria-hidden="true">
-      <svg viewBox="0 0 300 196">
-        <ellipse cx="150" cy="186" rx="108" ry="9" fill="rgba(0,0,0,.45)"/>
-        <!-- 등에 멘 곡괭이 (드워프 뒤) -->
-        <g transform="translate(-20 -16) rotate(28 186 84)">
-          <rect x="182" y="34" width="8" height="92" rx="4" fill="#7a4a22"/>
-          <path d="M142 42 Q186 16 230 42 Q205 30 186 31 Q167 30 142 42Z" fill="#c8ccd4" stroke="#7d838e" stroke-width="2.4"/>
+      <svg viewBox="0 0 392 196">
+        <ellipse cx="196" cy="186" rx="168" ry="9" fill="rgba(0,0,0,.45)"/>
+        <!-- Brokkr의 곡괭이 (몸 뒤, 왼손으로 잡는다) -->
+        <g>
+          <rect x="36" y="78" width="8" height="76" rx="4" fill="#7a4a22" transform="rotate(13 40 116)"/>
+          <path d="M2 88 Q30 62 58 88 Q44 78 30 79 Q16 78 2 88Z" fill="#c8ccd4" stroke="#7d838e" stroke-width="2.4"/>
         </g>
-        <!-- 플레이어: 크림색 소세지 캡슐 + 빨간 스카프 + 새싹 -->
+        <!-- Brokkr: 남색 후드 망토, 검은 갈색 수염, 곡괭이를 든 드워프 -->
+        <g class="char dwarf-char brokkr-char">
+          <g class="leg leg-a">
+            <rect x="64" y="146" width="21" height="27" rx="6" fill="#3a2c20"/>
+            <rect x="57" y="169" width="31" height="12" rx="6" fill="#241610"/>
+          </g>
+          <g class="leg leg-b">
+            <rect x="100" y="146" width="21" height="27" rx="6" fill="#443423"/>
+            <rect x="95" y="169" width="31" height="12" rx="6" fill="#2e1c10"/>
+          </g>
+          <path d="M50 80 Q92 62 134 80 L144 160 Q92 176 40 160Z" fill="#31465e"/>
+          <path d="M50 80 Q40 122 40 160 Q56 166 68 168 Q56 120 62 84Z" fill="#27394d"/>
+          <path d="M134 80 Q144 122 144 160 Q128 166 116 168 Q128 120 122 84Z" fill="#27394d"/>
+          <path d="M72 94 L112 94 L118 158 Q92 166 66 158Z" fill="#83452c"/>
+          <rect x="64" y="132" width="56" height="12" rx="4" fill="#3a2413"/>
+          <rect x="84" y="130" width="16" height="16" rx="3" fill="#d9a441"/>
+          <rect x="89" y="135" width="6" height="6" rx="1.5" fill="#3a2413"/>
+          <rect x="108" y="146" width="17" height="15" rx="4" fill="#5e3420"/>
+          <circle cx="64" cy="74" r="8" fill="#eebd93"/>
+          <circle cx="120" cy="74" r="8" fill="#eebd93"/>
+          <circle cx="92" cy="72" r="28" fill="#eebd93"/>
+          <path d="M80 34 Q110 10 130 26 Q112 30 102 44 Q90 36 80 34Z" fill="#24384c"/>
+          <path d="M54 86 Q48 34 92 30 Q136 34 130 86 Q122 58 92 56 Q62 58 54 86Z" fill="#31465e"/>
+          <path d="M62 66 Q68 44 92 42 Q116 44 122 66 Q110 52 92 52 Q74 52 62 66Z" fill="#27394d"/>
+          <path d="M64 78 Q62 116 78 142 L92 130 L106 142 Q122 116 120 78 Q108 95 92 95 Q76 95 64 78Z" fill="#4a2c18"/>
+          <path d="M70 92 Q76 116 82 134 M80 96 Q84 116 88 128 M114 92 Q108 116 102 134 M104 96 Q100 116 96 128" stroke="#2e1a0e" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <path d="M92 98 Q92 114 92 126" stroke="#9a8a7a" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="79" cy="140" r="4.4" fill="#d9a441"/>
+          <circle cx="105" cy="140" r="4.4" fill="#ff3b57"/>
+          <ellipse cx="80" cy="90" rx="11" ry="5.5" fill="#5a3820" transform="rotate(16 80 90)"/>
+          <ellipse cx="104" cy="90" rx="11" ry="5.5" fill="#5a3820" transform="rotate(-16 104 90)"/>
+          <ellipse cx="92" cy="81" rx="7.6" ry="6.2" fill="#e0a878"/>
+          <circle cx="80" cy="70" r="3.2" fill="#2b1a0c"/>
+          <circle cx="104" cy="70" r="3.2" fill="#2b1a0c"/>
+          <path d="M70 61 Q80 56 89 61" stroke="#2e1a0e" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M95 61 Q104 56 114 61" stroke="#2e1a0e" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="68" cy="82" rx="6" ry="4" fill="rgba(232,130,90,.45)"/>
+          <ellipse cx="116" cy="82" rx="6" ry="4" fill="rgba(232,130,90,.45)"/>
+          <path d="M56 104 Q44 114 41 127" stroke="#31465e" stroke-width="16" fill="none" stroke-linecap="round"/>
+          <circle cx="41" cy="129" r="7.6" fill="#eebd93"/>
+          <path d="M128 104 Q140 108 148 112" stroke="#31465e" stroke-width="16" fill="none" stroke-linecap="round"/>
+        </g>
+        <!-- 플레이어: 크림색 소세지 캡슐 + 빨간 스카프 + 새싹 (가운데에서 양쪽 손을 잡는다) -->
+        <g transform="translate(110 0)">
         <g class="char player-char">
           <g class="leg leg-a">
             <rect x="64" y="148" width="10" height="24" rx="5" fill="#f2c98f"/>
@@ -578,10 +624,7 @@
             <path d="M58 116 Q40 128 38 152 L54 156 Q56 134 66 124Z" fill="#c23127"/>
             <path d="M42 148 L52 150" stroke="#8f1f18" stroke-width="3" stroke-linecap="round"/>
           </g>
-          <g class="arm-swing">
-            <path d="M56 122 Q42 132 40 148" stroke="#ffe0b0" stroke-width="12" fill="none" stroke-linecap="round"/>
-            <circle cx="40" cy="150" r="7" fill="#ffe0b0"/>
-          </g>
+          <path d="M56 122 Q44 116 36 112" stroke="#ffe0b0" stroke-width="12" fill="none" stroke-linecap="round"/>
           <rect x="50" y="50" width="64" height="112" rx="32" fill="#ffe0b0"/>
           <ellipse cx="70" cy="104" rx="15" ry="36" fill="rgba(255,255,255,.34)"/>
           <path d="M100 58 Q114 82 112 124 Q110 150 98 160 Q108 108 100 58Z" fill="rgba(214,150,80,.20)"/>
@@ -595,15 +638,17 @@
           <rect x="52" y="110" width="60" height="15" rx="7.5" fill="#d63a2f"/>
           <path d="M58 117.5 H106" stroke="#b02a20" stroke-width="3" stroke-linecap="round"/>
           <circle cx="104" cy="121" r="6" fill="#c23127"/>
-          <path d="M108 122 Q126 116 140 112" stroke="#ffe0b0" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <path d="M108 122 Q120 116 128 112" stroke="#ffe0b0" stroke-width="12" fill="none" stroke-linecap="round"/>
           <g class="sprout-sway">
             <path d="M82 52 Q82 40 84 32" stroke="#4da342" stroke-width="4.5" fill="none" stroke-linecap="round"/>
             <ellipse cx="70" cy="33" rx="12" ry="6" fill="#58b84a" transform="rotate(-28 70 33)"/>
             <ellipse cx="96" cy="29" rx="12" ry="6" fill="#6fc24e" transform="rotate(24 96 29)"/>
           </g>
         </g>
-        <!-- 떠돌이 드워프: 후드 망토, 땋은 수염, 랜턴 -->
-        <g class="char dwarf-char">
+        </g>
+        <!-- Sindri: 초록 후드 망토, 땋은 주황 수염, 랜턴을 든 드워프 -->
+        <g transform="translate(84 0)">
+        <g class="char dwarf-char sindri-char">
           <g class="leg leg-b">
             <rect x="180" y="146" width="21" height="27" rx="6" fill="#4a3423"/>
             <rect x="173" y="169" width="31" height="12" rx="6" fill="#2e1c10"/>
@@ -639,7 +684,7 @@
           <path d="M211 61 Q220 56 230 61" stroke="#9c4313" stroke-width="5" fill="none" stroke-linecap="round"/>
           <ellipse cx="184" cy="82" rx="6" ry="4" fill="rgba(232,130,90,.45)"/>
           <ellipse cx="232" cy="82" rx="6" ry="4" fill="rgba(232,130,90,.45)"/>
-          <path d="M172 104 Q156 108 144 112" stroke="#33523e" stroke-width="16" fill="none" stroke-linecap="round"/>
+          <path d="M172 104 Q164 108 154 112" stroke="#33523e" stroke-width="16" fill="none" stroke-linecap="round"/>
           <g class="arm-swing">
             <path d="M244 104 Q260 114 263 130" stroke="#33523e" stroke-width="16" fill="none" stroke-linecap="round"/>
             <circle cx="263" cy="133" r="7.6" fill="#eebd93"/>
@@ -654,9 +699,12 @@
             <rect x="252" y="177" width="24" height="7" rx="3" fill="#3a2a16"/>
           </g>
         </g>
-        <!-- 맞잡은 손 -->
-        <circle cx="142" cy="112" r="8" fill="#ffe0b0"/>
-        <circle cx="146" cy="113" r="7.4" fill="#eebd93"/>
+        </g>
+        <!-- 맞잡은 손: Brokkr-여행자, 여행자-Sindri -->
+        <circle cx="146" cy="112" r="7.4" fill="#ffe0b0"/>
+        <circle cx="149" cy="112" r="7" fill="#eebd93"/>
+        <circle cx="236" cy="112" r="7.4" fill="#ffe0b0"/>
+        <circle cx="240" cy="112" r="7" fill="#eebd93"/>
       </svg>
     </div>
       <!-- 동굴 앞면 마스크: 입구 아치 안쪽만 비어 있어, 들어가는 몸은 아치 안에서만 보이고
@@ -695,6 +743,7 @@
         <div class="card title-top">
           <h1>광물의 숲</h1>
           <p class="en-title" lang="en">Mineral Woods</p>
+          <p class="title-tagline">대장장이 형제 <span class="dwarf-name" lang="en">Sindri</span>와 <span class="dwarf-name" lang="en">Brokkr</span>와 함께, 지하 156m 심장의 크리스탈을 찾아서</p>
         </div>
         <div class="title-bottom">
           <button class="start-btn" id="start-btn">시작하기</button>
@@ -736,15 +785,15 @@
     <p class="guide-sub">광물의 숲 안내서</p>
     <div class="g-row"><div class="g-ico">◆</div><div>
       <div class="g-t">목표</div>
-      <div class="g-d">곡괭이로 땅을 파고 내려가 <b>지하 156m의 심장의 크리스탈</b>을 찾아오세요. 깊을수록 비싼 광물이 나와요.</div>
+      <div class="g-d">대장장이 형제 <b lang="en">Sindri</b>(랜턴)와 <b lang="en">Brokkr</b>(곡괭이)와 함께 땅을 파고 내려가 <b>지하 156m의 심장의 크리스탈</b>을 찾아오세요. 깊을수록 비싼 광물이 나와요.</div>
     </div></div>
     <div class="g-row"><div class="g-ico">◎</div><div>
       <div class="g-t">가상 조이스틱</div>
       <div class="g-d">화면 왼쪽 아래 <b>조이스틱을 원하는 방향으로 밀면</b> 이동하고, 벽 쪽으로 밀면 곡괭이로 파고 들어가요. 길게 밀고 있으면 계속 파요.</div>
     </div></div>
     <div class="g-row"><div class="g-ico">◈</div><div>
-      <div class="g-t">블록 탭 이동</div>
-      <div class="g-d"><b>근처 블록을 탭하면</b> 그쪽으로 이동·파기해요. 누르고 있으면 닿을 때까지 계속 가요. <b>내 캐릭터를 탭</b>하거나 오른쪽 아래 <b>쉬기</b> 버튼을 누르면 기력이 차올라요.</div>
+      <div class="g-t">쉬기</div>
+      <div class="g-d">오른쪽 아래 <b>쉬기</b> 버튼을 누르면 기력이 차올라요.</div>
     </div></div>
     <div class="g-row"><div class="g-ico">⌨</div><div>
       <div class="g-t">키보드</div>
@@ -816,7 +865,7 @@
   var zoneIdx = -1, toastTimer = null, bannerTimer = null;
   var soundOn = true, audioCtx = null;
   var guideOpen = false, openingActive = false;
-  var joyDir = null, tapTarget = null;
+  var joyDir = null;
   var openingTimers = [], irisRaf = null, openingStepTimer = null, clipRaf = null;
   var placeBannerTimer = null, hintTimer = null, hintShown = false;
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1358,11 +1407,11 @@
     if (won) {
       sfx.win();
       el["end-title"].textContent = "심장의 크리스탈을 찾았다!";
-      el["end-desc"].innerHTML = "고생 끝에 지하 156m의 심장의 크리스탈을 찾아냈어.<br>이 보물은 네 것이고, 지하세계의 새로운 주인은 바로 너야. 금화 보너스 +1,000!";
+      el["end-desc"].innerHTML = "Sindri, Brokkr와 함께 고생 끝에 지하 156m의 심장의 크리스탈을 찾아냈어.<br>이 보물은 네 것이고, 지하세계의 새로운 주인은 바로 너야. 금화 보너스 +1,000!";
       el["continue-btn"].style.display = "";
     } else {
       el["end-title"].textContent = "탐험이 끝났다…";
-      el["end-desc"].innerHTML = "지하 " + player.maxDepth + "m까지 내려갔어.<br>캔 광물 " + player.gems + "개, 금화 " + player.gold.toLocaleString("ko-KR") + "를 챙겨 지상으로 돌아왔다.";
+      el["end-desc"].innerHTML = "지하 " + player.maxDepth + "m까지 내려갔어.<br>캔 광물 " + player.gems + "개, 금화 " + player.gold.toLocaleString("ko-KR") + "를 챙겨 Sindri의 랜턴 불빛을 따라 Brokkr와 함께 지상으로 돌아왔다.";
       el["continue-btn"].style.display = "none";
     }
     setTimeout(function () { el["end-overlay"].classList.remove("hidden"); }, won ? 900 : 650);
@@ -1484,10 +1533,10 @@
     irisCy = mouthCy / window.innerHeight * 100;
     // 입구 아치의 왼쪽 경계 (동굴 SVG viewBox 440 기준 x=128)
     var mouthLeft = caveRect.left + caveRect.width * (128 / 440);
-    // 둘이 완전히 입구 경계 안으로 들어갈 때까지 걷는다:
+    // 셋이 완전히 입구 경계 안으로 들어갈 때까지 걷는다:
     // 왼쪽 끝이 경계를 넘으면 보이는 부분은 아치 안쪽뿐이고 나머지는 바위에 가려진다.
     var dx = Math.max(0, mouthLeft + 6 - duoRect.left);
-    // 앞선 드워프가 입구에 닿는 지점 — 이때부터 아치 안쪽이 어두워지기 시작한다.
+    // 앞선 Sindri가 입구에 닿는 지점 — 이때부터 아치 안쪽이 어두워지기 시작한다.
     var enterDx = Math.max(0, mouthLeft - duoRect.right);
     var walkDur = Math.max(2300, Math.min(4200, dx / 0.27)); // 거리 비례, 약 270px/s
     var legDur = Math.max(0.2, Math.min(0.4, 30 / (dx / walkDur * 1000 || 1)));
@@ -1541,7 +1590,7 @@
       clipRaf = requestAnimationFrame(updateClip);
     });
     at(480 + walkDur, function () {
-      // 둘 다 입구 안에서 완전히 가려진 뒤에야 발소리를 멈추고 화면 어둠을 닫는다.
+      // 셋 다 입구 안에서 완전히 가려진 뒤에야 발소리를 멈추고 화면 어둠을 닫는다.
       if (openingStepTimer) { clearInterval(openingStepTimer); openingStepTimer = null; }
       duoEl.classList.remove("walking");
       animateIris(irisMaxR(), 62, 800); // 동굴 입구를 중심으로 어둠이 닫힌다
@@ -1768,6 +1817,112 @@
     ctx.restore();
   }
 
+  // 함께 다니는 대장장이 형제: Brokkr(곡괭이)와 Sindri(랜턴)가 여행자 양옆에 붙어 다닌다.
+  // drawPlayer의 변환(중심·발밑 기준, 방향 뒤집기 포함) 안에서 그린다.
+  function drawCompanionDwarf(x, u, now, moving, o) {
+    var bob = reducedMotion ? 0
+      : moving ? Math.abs(Math.sin(now / 115 + o.phase)) * 2.4 * u
+      : Math.sin(now / 430 + o.phase) * 0.7 * u;
+    ctx.save();
+    ctx.translate(x * u, -bob);
+    ctx.scale(1.08, 1.08);
+    // 발
+    var liftA = (moving && !reducedMotion) ? Math.max(0, Math.sin(now / 115 + o.phase)) * 2.6 * u : 0;
+    var liftB = (moving && !reducedMotion) ? Math.max(0, -Math.sin(now / 115 + o.phase)) * 2.6 * u : 0;
+    ctx.fillStyle = "#2e1c10";
+    ctx.beginPath(); ctx.ellipse(-4.4 * u, -1.6 * u - liftA, 4.2 * u, 2.2 * u, 0, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(4.4 * u, -1.6 * u - liftB, 4.2 * u, 2.2 * u, 0, 0, 7); ctx.fill();
+    // 망토 몸
+    ctx.fillStyle = o.cloak;
+    ctx.beginPath();
+    ctx.moveTo(-9 * u, -3.5 * u);
+    ctx.quadraticCurveTo(-10 * u, -19 * u, -6 * u, -25.5 * u);
+    ctx.lineTo(6 * u, -25.5 * u);
+    ctx.quadraticCurveTo(10 * u, -19 * u, 9 * u, -3.5 * u);
+    ctx.quadraticCurveTo(0, -1 * u, -9 * u, -3.5 * u);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = o.tunic;
+    ctx.beginPath(); ctx.ellipse(0, -14.5 * u, 4.6 * u, 8 * u, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = "#3a2413";
+    ctx.fillRect(-6.4 * u, -11.5 * u, 12.8 * u, 2.8 * u);
+    ctx.fillStyle = "#d9a441";
+    ctx.fillRect(-1.7 * u, -12 * u, 3.4 * u, 3.8 * u);
+    // 후드와 얼굴
+    ctx.fillStyle = o.cloakDark;
+    ctx.beginPath(); ctx.arc(0, -30.5 * u, 8.8 * u, 0, 7); ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(-1.5 * u, -38 * u);
+    ctx.quadraticCurveTo(4.5 * u, -42 * u, 8.5 * u, -39 * u);
+    ctx.quadraticCurveTo(4 * u, -37.5 * u, 2 * u, -34.5 * u);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#eebd93";
+    ctx.beginPath(); ctx.arc(0, -29.5 * u, 7 * u, 0, 7); ctx.fill();
+    // 수염
+    ctx.fillStyle = o.beard;
+    ctx.beginPath();
+    ctx.moveTo(-6.4 * u, -27.5 * u);
+    ctx.quadraticCurveTo(-6 * u, -17.5 * u, 0, -15 * u);
+    ctx.quadraticCurveTo(6 * u, -17.5 * u, 6.4 * u, -27.5 * u);
+    ctx.quadraticCurveTo(3 * u, -24 * u, 0, -24 * u);
+    ctx.quadraticCurveTo(-3 * u, -24 * u, -6.4 * u, -27.5 * u);
+    ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(-2.8 * u, -24.6 * u, 2.9 * u, 1.5 * u, 0.28, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(2.8 * u, -24.6 * u, 2.9 * u, 1.5 * u, -0.28, 0, 7); ctx.fill();
+    ctx.fillStyle = "#e0a878";
+    ctx.beginPath(); ctx.ellipse(0, -26.8 * u, 1.9 * u, 1.6 * u, 0, 0, 7); ctx.fill();
+    if (player.resting) {
+      ctx.strokeStyle = "#241a12"; ctx.lineWidth = 1.3 * u; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.arc(-2.9 * u, -30.2 * u, 1.6 * u, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+      ctx.beginPath(); ctx.arc(2.9 * u, -30.2 * u, 1.6 * u, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+    } else {
+      ctx.fillStyle = "#2b1a0c";
+      ctx.beginPath(); ctx.arc(-2.9 * u, -30.4 * u, 1.15 * u, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(2.9 * u, -30.4 * u, 1.15 * u, 0, 7); ctx.fill();
+    }
+    // 바깥쪽 팔과 도구
+    var side = o.side;
+    ctx.strokeStyle = o.cloak; ctx.lineWidth = 4.6 * u; ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(side * 6.5 * u, -21 * u);
+    ctx.quadraticCurveTo(side * 10.5 * u, -18 * u, side * 11 * u, -13.5 * u);
+    ctx.stroke();
+    ctx.fillStyle = "#eebd93";
+    ctx.beginPath(); ctx.arc(side * 11 * u, -13 * u, 2.6 * u, 0, 7); ctx.fill();
+    if (o.tool === "lantern") {
+      ctx.save();
+      ctx.translate(side * 11 * u, -12.5 * u);
+      ctx.rotate(reducedMotion ? 0 : Math.sin(now / 300 + o.phase) * 0.12);
+      ctx.fillStyle = "rgba(255,196,96,.26)";
+      ctx.beginPath(); ctx.arc(0, 5 * u, 7.5 * u, 0, 7); ctx.fill();
+      ctx.strokeStyle = "#3a2a16"; ctx.lineWidth = 1.1 * u;
+      ctx.beginPath(); ctx.arc(0, 1.2 * u, 2.2 * u, Math.PI, 0); ctx.stroke();
+      ctx.fillStyle = "rgba(255,220,130,.95)";
+      ctx.fillRect(-2.8 * u, 1.5 * u, 5.6 * u, 7 * u);
+      ctx.strokeRect(-2.8 * u, 1.5 * u, 5.6 * u, 7 * u);
+      ctx.fillStyle = "#ff9a2e";
+      ctx.beginPath(); ctx.ellipse(0, 5.2 * u, 1.4 * u, 2.2 * u, 0, 0, 7); ctx.fill();
+      ctx.fillStyle = "#3a2a16";
+      ctx.fillRect(-3.2 * u, 0.4 * u, 6.4 * u, 1.4 * u);
+      ctx.fillRect(-3.2 * u, 8.5 * u, 6.4 * u, 1.4 * u);
+      ctx.restore();
+    } else {
+      var swingK = player.swing > 0 ? Math.sin((1 - player.swing) * Math.PI) : 0;
+      ctx.save();
+      ctx.translate(side * 11 * u, -13 * u);
+      ctx.rotate(side * (0.55 - swingK * 0.85));
+      ctx.fillStyle = "#7a4a22";
+      ctx.fillRect(-1.1 * u, -15 * u, 2.2 * u, 19 * u);
+      ctx.fillStyle = "#c8ccd4";
+      ctx.beginPath();
+      ctx.moveTo(-8.5 * u, -11 * u);
+      ctx.quadraticCurveTo(0, -17.5 * u, 8.5 * u, -11 * u);
+      ctx.quadraticCurveTo(0, -13.8 * u, -8.5 * u, -11 * u);
+      ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
   function drawPlayer(sx, sy, ts, now) {
     var cx = sx + ts / 2;
     var moving = Math.abs(player.x - player.px) > 0.02 || Math.abs(player.y - player.py) > 0.02;
@@ -1782,9 +1937,12 @@
     if (invuln && Math.floor(now / 90) % 2 === 0) ctx.globalAlpha = 0.45;
     // 그림자
     ctx.fillStyle = "rgba(0,0,0,.35)";
-    ctx.beginPath(); ctx.ellipse(cx, base + 1, (13 - bounce * 0.12) * u, 3.6 * u, 0, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx, base + 1, (25 - bounce * 0.12) * u, 4 * u, 0, 0, 7); ctx.fill();
     ctx.translate(cx, base - bounce);
     ctx.scale(player.face * (1 - (squash - 1) * 0.6), squash);
+    // 양옆의 형제들 (여행자보다 뒤에 그린다)
+    drawCompanionDwarf(-18, u, now, moving, {side:-1, phase:2.1, cloak:"#31465e", cloakDark:"#27394d", beard:"#4a2c18", tunic:"#83452c", tool:"pickaxe"});
+    drawCompanionDwarf(18, u, now, moving, {side:1, phase:4.2, cloak:"#33523e", cloakDark:"#2a4534", beard:"#c65a1e", tunic:"#6b4a2f", tool:"lantern"});
     // 발 (걸을 때 번갈아 든다)
     var liftA = (moving && !reducedMotion) ? Math.max(0, Math.sin(now / 115)) * 3.2 * u : 0;
     var liftB = (moving && !reducedMotion) ? Math.max(0, -Math.sin(now / 115)) * 3.2 * u : 0;
@@ -2091,20 +2249,6 @@
     });
     ctx.globalAlpha = 1;
 
-    // 탭 목표 표시
-    if (tapTarget && now < tapTarget.until) {
-      var mx = screenX(tapTarget.x), my = screenY(tapTarget.y);
-      var pulse = reducedMotion ? 0 : Math.sin(now / 160) * 2;
-      ctx.strokeStyle = "rgba(255,215,106,.95)";
-      ctx.lineWidth = 2.6;
-      ctx.beginPath();
-      if (ctx.roundRect) ctx.roundRect(mx + 3 - pulse, my + 3 - pulse, ts - 6 + pulse * 2, ts - 6 + pulse * 2, 9);
-      else ctx.rect(mx + 3, my + 3, ts - 6, ts - 6);
-      ctx.stroke();
-      ctx.fillStyle = "rgba(255,215,106,.16)";
-      ctx.fill();
-    } else if (tapTarget) tapTarget = null;
-
     drawPlayer(screenX(player.px), screenY(player.py), ts, now);
 
     // 떠오르는 글자
@@ -2231,42 +2375,6 @@
   });
   joyEl.addEventListener("contextmenu", function (e) { e.preventDefault(); });
   document.getElementById("rest-btn").addEventListener("click", function () { ensureAudio(); rest(); });
-
-  /* ---------- 근처 블록 탭 이동 ---------- */
-  var tapTimer = null;
-  function tileFromEvent(e) {
-    var r = canvas.getBoundingClientRect();
-    var px = e.clientX - r.left, py = e.clientY - r.top;
-    return {
-      x: Math.floor(cam.x + (px - view.w / 2 + view.tile / 2) / view.tile),
-      y: Math.floor(cam.y + (py - view.h / 2 + view.tile / 2) / view.tile)
-    };
-  }
-  function stepTowardTarget() {
-    if (!tapTarget) return;
-    var dx = tapTarget.x - player.x, dy = tapTarget.y - player.y;
-    if (dx === 0 && dy === 0) { clearInterval(tapTimer); tapTimer = null; return; }
-    lastMoveAt = performance.now();
-    if (Math.abs(dx) >= Math.abs(dy) && dx !== 0) tryMove(dx > 0 ? 1 : -1, 0);
-    else tryMove(0, dy > 0 ? 1 : -1);
-  }
-  canvas.addEventListener("pointerdown", function (e) {
-    ensureAudio();
-    if (!playing || finished || guideOpen || openingActive) return;
-    var tile = tileFromEvent(e);
-    if (!inBounds(tile.x, tile.y)) return;
-    if (tile.x === player.x && tile.y === player.y) { rest(); return; }
-    tapTarget = { x: tile.x, y: tile.y, until: performance.now() + 60000 };
-    stepTowardTarget();
-    clearInterval(tapTimer);
-    tapTimer = setInterval(stepTowardTarget, moveCooldown);
-  });
-  ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) {
-    canvas.addEventListener(ev, function () {
-      clearInterval(tapTimer); tapTimer = null;
-      if (tapTarget) tapTarget.until = performance.now() + 380;
-    });
-  });
 
   document.getElementById("start-btn").addEventListener("click", beginOpening);
   document.getElementById("again-btn").addEventListener("click", quickRestart);
